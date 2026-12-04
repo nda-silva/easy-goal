@@ -72,6 +72,9 @@ public class SkillTargetsPlugin extends Plugin
 	private SkillTargetsOverlay overlay;
 
 	@Inject
+	private SkillTooltipBarOverlay tooltipBarOverlay;
+
+	@Inject
 	private ChatboxPanelManager chatboxPanelManager;
 
 	@Inject
@@ -93,6 +96,7 @@ public class SkillTargetsPlugin extends Plugin
 	protected void startUp()
 	{
 		overlayManager.add(overlay);
+		overlayManager.add(tooltipBarOverlay);
 		if (client.getGameState() == GameState.LOGGED_IN)
 		{
 			clientThread.invokeLater(this::loadTargets);
@@ -103,6 +107,7 @@ public class SkillTargetsPlugin extends Plugin
 	protected void shutDown()
 	{
 		overlayManager.remove(overlay);
+		overlayManager.remove(tooltipBarOverlay);
 		chatboxPanelManager.close();
 		tooltipExtender.reset();
 		targets.clear();
